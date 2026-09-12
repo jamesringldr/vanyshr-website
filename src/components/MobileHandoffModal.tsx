@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Smartphone } from 'lucide-react';
 import QRCode from 'react-qr-code';
 
-const QUICKSCAN_URL = 'https://app.vanyshr.com/quick-scan';
+const QUICKSCAN_URL = 'https://app.vanyshr.com/self-scan';
 
 interface MobileHandoffModalProps {
   isOpen: boolean;

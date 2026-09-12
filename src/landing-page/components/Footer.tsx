@@ -45,7 +45,7 @@ export default function Footer() {
             Run a free QuickScan and see exactly what personal data is exposed about you right now.
           </p>
           <a
-            href="https://app.vanyshr.com/quick-scan"
+            href="https://app.vanyshr.com/self-scan"
             onClick={handleQuickScanCTA}
             className="inline-flex items-center gap-2 bg-[#00BFFF] hover:bg-[#00D4FF] text-[#022136] font-bold text-base px-10 py-4 rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_40px_rgba(0,191,255,0.3)]"
           >
@@ -112,7 +112,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://app.vanyshr.com/quick-scan"
+                  href="https://app.vanyshr.com/self-scan"
                   onClick={handleQuickScanCTA}
                   className="text-[#7A92A8] hover:text-white text-sm transition-colors duration-150"
                 >

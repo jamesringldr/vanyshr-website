@@ -185,7 +185,7 @@ export default function PricingSection() {
 
               {/* CTA */}
               <a
-                href="https://app.vanyshr.com/quick-scan"
+                href="https://app.vanyshr.com/self-scan"
                 className={`flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${
                   plan.popular
                     ? 'bg-[#00BFFF] hover:bg-[#00D4FF] text-[#022136] shadow-[0_0_20px_rgba(0,191,255,0.3)] hover:scale-[1.02]'

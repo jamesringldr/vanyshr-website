@@ -28,7 +28,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#022136]">
+    <section className="relative overflow-hidden bg-[#022136] md:min-h-screen md:flex md:flex-col md:justify-center">
       {/* Background glow */}
       <div
         aria-hidden="true"
@@ -57,12 +57,14 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex items-center gap-2 mb-6"
+            className="flex items-center justify-center gap-2 mb-6"
           >
-            <ShieldCheck className="w-4 h-4 text-[#00BFFF]" />
-            <span className="text-[#00BFFF] text-xs font-medium tracking-widest uppercase">
-              AI Powered Data Privacy
-            </span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00BFFF]/10 border border-[#00BFFF]/30">
+              <ShieldCheck className="w-4 h-4 text-[#00BFFF]" />
+              <span className="text-[#00BFFF] text-xs font-medium tracking-widest uppercase">
+                AI Powered Data Privacy
+              </span>
+            </div>
           </motion.div>
 
           {/* Headline */}
@@ -109,30 +111,21 @@ export default function HeroSection() {
             <span className="text-[#00BFFF] font-semibold">automatically</span>.
           </motion.p>
 
-          {/* CTAs */}
+          {/* CTA */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.55 }}
-            className="flex flex-col sm:flex-row items-start justify-start gap-4 mb-5"
+            className="flex justify-center mb-5"
           >
             <a
-              href="https://app.vanyshr.com/quick-scan"
+              href="https://app.vanyshr.com/self-scan"
               onClick={handleQuickScanCTA}
               className="inline-flex items-center gap-2 bg-[#00BFFF] hover:bg-[#00D4FF] text-[#022136] font-bold text-base px-8 py-4 rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_30px_rgba(0,191,255,0.35)]"
             >
               Run a Free QuickScan
               <ArrowRight className="w-5 h-5" />
             </a>
-            <button
-              onClick={() => {
-                const el = document.getElementById('how-it-works');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="inline-flex items-center gap-2 border-2 border-[#2A4A68] hover:border-[#00BFFF] text-[#B8C4CC] hover:text-white font-semibold text-base px-8 py-4 rounded-xl transition-all duration-200"
-            >
-              See How It Works
-            </button>
           </motion.div>
 
           {/* Reassurance */}
@@ -140,9 +133,9 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="text-[#7A92A8] text-sm text-left"
+            className="text-[#7A92A8] text-sm text-center"
           >
-            No credit card required &nbsp;·&nbsp; No sign-up to scan &nbsp;·&nbsp; Your first removal is free
+            No credit card required &nbsp;·&nbsp; No sign-up to scan
           </motion.p>
         </div>
 
