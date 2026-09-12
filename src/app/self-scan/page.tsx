@@ -52,19 +52,21 @@ function SelfScanContent() {
             }}
           />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 flex flex-col items-center">
             <div className="max-w-2xl">
-              {/* Label */}
+              {/* Eyebrow Pill */}
               <motion.div
                 initial={{ opacity: 0, y: -12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="flex items-center gap-2 mb-6"
+                className="flex items-center gap-2 mb-6 justify-center"
               >
-                <ShieldCheck className="w-4 h-4 text-[#00BFFF]" />
-                <span className="text-[#00BFFF] text-xs font-medium tracking-widest uppercase">
-                  Discover Your Data Exposure
-                </span>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00BFFF]/10 border border-[#00BFFF]/30">
+                  <ShieldCheck className="w-4 h-4 text-[#00BFFF]" />
+                  <span className="text-[#00BFFF] text-xs font-medium tracking-widest uppercase">
+                    AI Powered Data Privacy
+                  </span>
+                </div>
               </motion.div>
 
               {/* Headline */}
@@ -72,7 +74,7 @@ function SelfScanContent() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.15] tracking-tighter mb-6 text-white"
+                className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.15] tracking-tighter mb-6 text-white text-center"
               >
                 See Your Data in <span className="italic text-[#00BFFF]">Real-Time</span>
               </motion.h1>
@@ -82,7 +84,7 @@ function SelfScanContent() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.4 }}
-                className="text-[#B8C4CC] text-lg sm:text-xl leading-relaxed mb-10 max-w-xl"
+                className="text-[#B8C4CC] text-lg sm:text-xl leading-relaxed mb-10 max-w-xl text-center"
               >
                 Run a free QuickScan to discover where your personal information is exposed online. It only takes a minute.
               </motion.p>
@@ -92,7 +94,7 @@ function SelfScanContent() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.5 }}
-                className="mb-10 space-y-3"
+                className="mb-10 space-y-3 flex flex-col items-center"
               >
                 {scanBenefits.map((benefit, index) => (
                   <div key={index} className="flex items-center gap-3">
@@ -107,6 +109,7 @@ function SelfScanContent() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.65 }}
+                className="flex justify-center"
               >
                 <a
                   href="https://app.vanyshr.com/quick-scan"
@@ -123,9 +126,9 @@ function SelfScanContent() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
-                className="text-[#7A92A8] text-sm mt-6"
+                className="text-[#7A92A8] text-sm mt-6 text-center"
               >
-                No credit card required &nbsp;·&nbsp; No sign-up to scan &nbsp;·&nbsp; Your first removal is free
+                No credit card required &nbsp;·&nbsp; No sign-up to scan
               </motion.p>
             </div>
           </div>

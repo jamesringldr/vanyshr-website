@@ -115,19 +115,24 @@ export default function PricingSection() {
         </motion.div>
 
         {/* Plans */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {plans.map((plan, index) => (
+        <div className="flex flex-col md:grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {plans.map((plan, index) => {
+            // Mobile order: Family (2) first, Basic (1) second, One-Time (0) third
+            const mobileOrder = index === 0 ? 3 : index === 1 ? 2 : 1;
+
+            return (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.12 }}
               viewport={{ once: true }}
-              className={`relative rounded-2xl p-7 flex flex-col ${
+              className={`relative rounded-2xl p-7 flex flex-col md:order-none ${
                 plan.popular
                   ? 'bg-[#00BFFF]/10 border-2 border-[#00BFFF] shadow-[0_0_40px_rgba(0,191,255,0.2)]'
                   : 'bg-[#2D3847] border border-[#2A4A68]'
               }`}
+              style={{ order: mobileOrder }}
             >
               {/* Popular badge */}
               {plan.popular && (
@@ -195,7 +200,8 @@ export default function PricingSection() {
                 <p className="text-[#7A92A8] text-xs text-center mt-3">{plan.note}</p>
               )}
             </motion.div>
-          ))}
+          );
+          })}
         </div>
 
         {/* Guarantee */}
