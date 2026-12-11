@@ -3,8 +3,15 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Smartphone } from 'lucide-react';
 import QRCode from 'react-qr-code';
+import posthog from 'posthog-js';
 
 const QUICKSCAN_URL = 'https://app.vanyshr.com/self-scan';
+
+// Carries the anonymous analytics ID to the phone. Never a signed-in user's ID, since links get shared.
+function handoffUrl() {
+  if (!posthog.__loaded || posthog.get_property('$user_state') === 'identified') return QUICKSCAN_URL;
+  return `${QUICKSCAN_URL}?ph_id=${posthog.get_distinct_id()}`;
+}
 
 interface MobileHandoffModalProps {
   isOpen: boolean;
@@ -12,6 +19,8 @@ interface MobileHandoffModalProps {
 }
 
 export default function MobileHandoffModal({ isOpen, onClose }: MobileHandoffModalProps) {
+  const url = isOpen ? handoffUrl() : QUICKSCAN_URL;
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -68,7 +77,7 @@ export default function MobileHandoffModal({ isOpen, onClose }: MobileHandoffMod
                 {/* QR Code */}
                 <div className="bg-white rounded-2xl p-4 mb-6">
                   <QRCode
-                    value={QUICKSCAN_URL}
+                    value={url}
                     size={180}
                     bgColor="#FFFFFF"
                     fgColor="#022136"
@@ -85,7 +94,7 @@ export default function MobileHandoffModal({ isOpen, onClose }: MobileHandoffMod
 
                 {/* Copy link */}
                 <button
-                  onClick={() => navigator.clipboard.writeText(QUICKSCAN_URL)}
+                  onClick={() => navigator.clipboard.writeText(url)}
                   className="w-full h-[44px] rounded-xl border border-[#2A4A68] hover:border-[#00BFFF] text-[#B8C4CC] hover:text-white text-sm font-medium transition-colors duration-150 cursor-pointer"
                 >
                   Copy link to open on mobile
