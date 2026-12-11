@@ -19,12 +19,30 @@ function scrub(props: Record<string, unknown>) {
   }
 }
 
+// Error messages and stack frames are free text, so mask anything that looks personal.
+function scrubError(node: object) {
+  for (const [name, value] of Object.entries(node)) {
+    if (typeof value === 'string') {
+      (node as Record<string, unknown>)[name] = value
+        .replace(/[?#][\w%.\[\]-]+=[^\s'"]*/g, '')
+        .replace(/[\w.+-]+(@|%40)[\w-]+(\.[\w-]+)+/gi, ':email')
+        .replace(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g, ':token')
+        .replace(/\/(welcome|pre-profile|finding-your-data|invite\/loading)\/[^/\s'"]+/g, '/$1/:id')
+        .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, ':id')
+        .replace(/(\+1[ .-]?)?\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b/g, ':phone');
+    } else if (value && typeof value === 'object') {
+      scrubError(value);
+    }
+  }
+}
+
 export default function Analytics() {
   useEffect(() => {
     if (!key) return;
     posthog.init(key, {
       api_host: 'https://us.i.posthog.com',
       disable_session_recording: true,
+      capture_exceptions: true,
       advanced_disable_flags: true,
       disable_capture_url_hashes: true,
       mask_personal_data_properties: true,
@@ -32,6 +50,8 @@ export default function Analytics() {
       before_send: (event) => {
         if (event) {
           scrub(event.properties);
+          const errors = event.properties.$exception_list;
+          if (errors) scrubError(errors);
           if (event.$set) scrub(event.$set);
           if (event.$set_once) scrub(event.$set_once);
         }
