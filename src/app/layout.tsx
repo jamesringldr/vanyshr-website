@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import Analytics from "../components/Analytics";
 
 export const metadata: Metadata = {
   title: "Vanyshr — AI-Powered Data Removal & Privacy Protection",
@@ -50,6 +51,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-brand-bg text-white font-ubuntu">
         {children}
+        <Analytics />
       </body>
     </html>
   );
