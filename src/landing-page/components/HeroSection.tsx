@@ -49,7 +49,7 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-28 pb-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-[calc(env(safe-area-inset-top)+4.5rem)] sm:pt-[calc(env(safe-area-inset-top)+7rem)] pb-16">
         <div className="max-w-4xl mx-auto text-center">
 
           {/* Label */}
@@ -57,7 +57,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex items-center justify-center gap-2 mb-6"
+            className="flex items-center justify-center gap-2 mb-3 sm:mb-6"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00BFFF]/10 border border-[#00BFFF]/30">
               <ShieldCheck className="w-4 h-4 text-[#00BFFF]" />
@@ -72,12 +72,12 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-[2.75rem] sm:text-6xl lg:text-7xl font-bold leading-[1.15] tracking-tighter mb-3 text-left"
+            className="text-[2.25rem] sm:text-6xl lg:text-7xl font-bold leading-[1.15] tracking-tighter mb-3 text-left"
           >
             {/* Row 1: left-justified so "Your" stays anchored as carousel changes width */}
-            <span className="flex items-baseline gap-3 flex-wrap">
+            <span className="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 sm:flex-wrap">
               <span>Your</span>
-              <span className="relative overflow-hidden pr-2">
+              <span className="relative block h-[1.15em] overflow-hidden whitespace-nowrap pr-2 sm:inline sm:h-auto sm:whitespace-normal">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={currentIndex}
@@ -103,7 +103,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="text-[#B8C4CC] text-lg sm:text-xl leading-relaxed max-w-2xl mt-6 mb-10"
+            className="text-[#B8C4CC] text-base sm:text-xl leading-snug sm:leading-7 max-w-2xl mt-3 mb-5 sm:mt-6 sm:mb-10"
           >
             <span className="text-white font-semibold italic">Scammers, Spammers & Identity Thieves</span>{' '}
             use data brokers to find and exploit your personal information.

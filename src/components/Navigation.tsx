@@ -29,7 +29,7 @@ export default function Navigation() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-all duration-300 ${
           scrolled
             ? 'bg-[#022136]/95 backdrop-blur-md border-b border-[#2A4A68] shadow-[0_4px_24px_rgba(0,0,0,0.4)]'
             : 'bg-transparent'
@@ -83,7 +83,7 @@ export default function Navigation() {
 
       {/* Mobile menu overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-[#022136]/98 backdrop-blur-md flex flex-col pt-20 px-6">
+        <div className="fixed inset-0 z-40 bg-[#022136]/98 backdrop-blur-md flex flex-col pt-[calc(env(safe-area-inset-top)+5rem)] px-6">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <button
